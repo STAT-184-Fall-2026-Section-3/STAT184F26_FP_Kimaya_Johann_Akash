@@ -24,20 +24,20 @@ This project has several key dates that you need to be aware of.
 
 I've provided the project guidelines as a checklist in this README. This means that your team can edit the copy of this README in your repo by placing an x inside of the square brackets at the start of each item (i.e., [x]). This will help your team keep track of what you've completed and what you have left to do.
 
-- [ ] Read through README
-- [ ] Find 1 or 2 other individuals who you want to work with and form a team. (NOTE: unless you have specifically been given permission to do so, __you may not work alone__. If you need help finding a team, reach out to Abby.)
-- [ ] Create a repo using this template repo. Name your repo `STAT184F26_FP_Name1_Name2_Name3` where `Name#` is replaced with the first names of each team member.
-  - [ ] The owner of the repo should be `Stat184-Fall-2026-Section-3`. 
-- [ ] Make sure that each team member has access to the repo.
-- [ ] Come up with a topic and set of research questions your team will explore.
-- [ ] Complete and submit your group's teamwork contract (available on Nov. 30th)
-- [ ] Make a plan for your work. You should get your data sources and initial work plan approved by the end of class on Friday, Dec. 4.
-- [ ] Locate appropriate data sources for your project.
-  - [ ] Your main data source may __not__ be one that we used in class, nor be found in any R package, nor posted on Kaggle.com with accompanying analysis. Check out the following sources for inspiration:
-    - [ ] https://data.fivethirtyeight.com/
-    - [ ] https://cmustatistics.github.io/data-repository/
-  - [ ] You must have at least one supplementary data source to bring either more cases or more variables to your analysis.
-- [ ] Read in your data and perform any necessary data wrangling and cleaning.
+- [X] Read through README
+- [X] Find 1 or 2 other individuals who you want to work with and form a team. (NOTE: unless you have specifically been given permission to do so, __you may not work alone__. If you need help finding a team, reach out to Abby.)
+- [X] Create a repo using this template repo. Name your repo `STAT184F26_FP_Name1_Name2_Name3` where `Name#` is replaced with the first names of each team member.
+  - [X] The owner of the repo should be `Stat184-Fall-2026-Section-3`. 
+- [X] Make sure that each team member has access to the repo.
+- [X] Come up with a topic and set of research questions your team will explore.
+- [X] Complete and submit your group's teamwork contract (available on Nov. 30th)
+- [X] Make a plan for your work. You should get your data sources and initial work plan approved by the end of class on Friday, Dec. 4.
+- [X] Locate appropriate data sources for your project.
+  - [X] Your main data source may __not__ be one that we used in class, nor be found in any R package, nor posted on Kaggle.com with accompanying analysis. Check out the following sources for inspiration:
+    - [X] https://data.fivethirtyeight.com/
+    - [X] https://cmustatistics.github.io/data-repository/
+  - [X] You must have at least one supplementary data source to bring either more cases or more variables to your analysis.
+- [] Read in your data and perform any necessary data wrangling and cleaning.
 - [ ] Conduct Exploratory Data Analysis.
 - [ ] Prepare a reproducible report.
   - [ ] Use a QMD file; the output type is PDF.
@@ -48,12 +48,12 @@ I've provided the project guidelines as a checklist in this README. This means t
       ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
       ```
 ````
-  - [ ] State your research questions and explain them.
-  - [ ] Describe the provenance of your data. That is, where did you get the data, who collected the data, for what purpose, who/what make up the cases.
-  - [ ] Explain how your data meet the FAIR and/or CARE Principles.
-  - [ ] Describe what attributes you'll focus your analysis on (mention if they are part of your data sets or if you created them out of your data sets).
-  - [ ] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
-    - [ ] Data visualizations should show a variety of your skills and geometries.
+  - [X] State your research questions and explain them.
+  - [X] Describe the provenance of your data. That is, where did you get the data, who collected the data, for what purpose, who/what make up the cases.
+  - [X] Explain how your data meet the FAIR and/or CARE Principles.
+  - [X] Describe what attributes you'll focus your analysis on (mention if they are part of your data sets or if you created them out of your data sets).
+  - [X] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
+    - [X] Data visualizations should show a variety of your skills and geometries.
     - [ ] __Optional__: If your research question/data make sense to do so, try creating an advanced visualization (e.g., maps, networks).
     - [ ] Data visualizations should be appropriately sized--not too small and not too big.
     - [ ] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
@@ -71,11 +71,11 @@ I've provided the project guidelines as a checklist in this README. This means t
   - [ ] __Optional:__ Use the repo's Issues system to track and address any problems, core tasks, etc. 
 - [ ] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - __Possible Style Guides:__ There are several different coding Style Guides you can follow; here are a few. [The BOAST Style Guide](https://educationshinyappteam.github.io/Style_Guide/coding.html), [The Tidyverse Style Guide](https://style.tidyverse.org/), [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html)
-- [ ] Sign up for your Work-in-Progress Presentation (in-class, Dec. 2nd)
-- [ ] Complete your Work-in-Progress Presentation (details below)
-- [ ] Finalize your work and submit your report as a __PDF__ to the appropriate submission portal in Canvas by the deadline.
-  - [ ] As a comment on your submission, include a link to your team's project repo.
-- [ ] Each team member must complete their own copy of the Self & Peer Evaluations QMD file and upload the rendered file (HTML, PDF, or Word) to the appropriate submission portal in Canvas by the deadline (submission portal will not open until Finals Week).
+- [X] Sign up for your Work-in-Progress Presentation (in-class, Dec. 2nd)
+- [X] Complete your Work-in-Progress Presentation (details below)
+- [X] Finalize your work and submit your report as a __PDF__ to the appropriate submission portal in Canvas by the deadline.
+  - [X] As a comment on your submission, include a link to your team's project repo.
+- [X] Each team member must complete their own copy of the Self & Peer Evaluations QMD file and upload the rendered file (HTML, PDF, or Word) to the appropriate submission portal in Canvas by the deadline (submission portal will not open until Finals Week).
 
 ## Work-in-Progress Presentations
 
