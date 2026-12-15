@@ -49,6 +49,9 @@ ff_mcd <- ff |>
 
 mcd_joined <- left_join(mcd, ff_mcd, by = join_by(item_name))
 
+# -----------------------------------------------------
+
+
 # Table 1: how many items are in each category
 mcd_joined |>
   count(category) |>
@@ -102,5 +105,51 @@ mcd_joined |>
     col.names = c("Matched Items", "Average Calories (Menu Data)", "Average Calories (Fast Food Data)")
   ) |>
   kable_classic()
+
+
+# -----------------------------------------------------
+
+
+# Plot 1: price against calories, colored by category
+ggplot(
+  data = mcd,
+  mapping = aes(x = calories, y = price_usd, color = category)
+) +
+  geom_point() +
+  geom_smooth(aes(group = NA), method = "lm") +
+  labs(
+    title = "Price and Calories of McDonald's Menu Items",
+    x = "Calories",
+    y = "Price (USD)",
+    color = "Category"
+  ) +
+  theme_bw()
+
+# Plot 2: price by category
+ggplot(
+  data = mcd,
+  mapping = aes(x = category, y = price_usd)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Price of McDonald's Menu Items by Category",
+    x = "Category",
+    y = "Price (USD)"
+  ) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+# Plot 3: price by health score
+ggplot(
+  data = mcd,
+  mapping = aes(x = nutrients_to_limit, y = price_usd, group = nutrients_to_limit)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Price of McDonald's Menu Items by Health Score",
+    x = "Number of Nutrients to Limit the Item Is High In (0 = healthiest)",
+    y = "Price (USD)"
+  ) +
+  theme_bw()
 
 
