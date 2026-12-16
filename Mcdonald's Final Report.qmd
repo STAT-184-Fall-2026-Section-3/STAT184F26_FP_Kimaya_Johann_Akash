@@ -5,6 +5,8 @@ format:
   pdf:
     code-overflow: wrap
 editor: visual
+bibliography: references.bib
+csl: apa7.csl
 execute:
   echo: false
   warning: false
@@ -23,15 +25,11 @@ How is the price of McDonald's menu items related to calorie content and the num
 
 **Primary Data set — McDonald's Prices and Nutrition:**
 
-We found our main data set from Kaggle, published by the user datascikhan. The data set has retail menu prices from 2026, menu price trends from 2023-2026 and the nutritional facts for customers. Each row of this data set shows one menu item out of 80 different McDonald items like burgers, nuggets, fries, and milkshakes. We chose this data set because it includes both pricing and nutritional information, which allows us to explore our research question.\
-\
-Source: <https://www.kaggle.com/datasets/datascikhan/mcdonalds-menu-prices-and-nutrition-2026>
+We found our main data set on Kaggle, published by the user datascikhan [@mcdonalds2026]. The data set has retail menu prices from 2026, menu price trends from 2023-2026 and the nutritional facts for customers. Each row of this data set shows one menu item out of 80 different McDonald items like burgers, nuggets, fries, and milkshakes. We chose this data set because it includes both pricing and nutritional information, which allows us to explore our research question
 
 **Supplementary Data set — Fast Food Calories:**
 
-We also found this data set on Kaggle, published by the user sujaykapadnis. This data set contains nutritional information for 515 menu items across eight different fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium. For our analysis, we focused on the McDonald's menu items.
-
-Source: <https://www.kaggle.com/datasets/sujaykapadnis/fast-food-calories-data>
+We also found this data set on Kaggle, published by the user sujaykapadnis [@fastfood]. This data set contains nutritional information for 515 menu items across eight different fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium. For our analysis, we focused on the McDonald's menu items.
 
 ### FAIR Principle
 
@@ -41,7 +39,7 @@ Both of the Data sets that we picked follow the FAIR Principles because they are
 
 In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from Kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so "4 Piece chicken nuggets" vs. "Chicken McNuggets (4 piece)" would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the relationship between prices, calories, and nutritional content.
 
-We also created a variable called nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
+We also created a variable called nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar [@fda]. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
 
 ```{r}
 # Style Guide: Tidyverse Style Guide
@@ -104,6 +102,8 @@ mcd_joined <- left_join(mcd, ff_mcd, by = join_by(item_name))
 
 To explore our research question, we created summary tables and graphs to compare menu prices, calorie content, food categories, and the number of nutrients to limit.
 
+\newpage
+
 ### Distribution of Menu Items
 
 We first looked at the number of menu items in each category to better understand the distribution of our primary data set.
@@ -142,7 +142,11 @@ mcd_joined |>
   arrange(desc(mean_price)) |>
   kable(
     digits = 2,
-    col.names = c("Category", "Average Price (USD)", "Average Calories")
+    col.names = c(
+      "Category",
+      "Average Price (USD)",
+      "Average Calories"
+    )
   ) |>
   kable_classic()
 ```
@@ -218,7 +222,11 @@ mcd_joined |>
   ) |>
   kable(
     digits = 2,
-    col.names = c("Nutrients High In (0 = healthiest)", "Average Price (USD)", "Average Calories")
+    col.names = c(
+      "Number of Nutrients to Limit",
+      "Average Price (USD)",
+      "Average Calories"
+    )
   ) |>
   kable_classic()
 ```
@@ -239,8 +247,8 @@ ggplot(
 ) +
   geom_boxplot() +
   labs(
-    title = "Price of McDonald's Menu Items by Health Score",
-    x = "Number of Nutrients to Limit the Item Is High In (0 = healthiest)",
+    title = "Price of McDonald's Menu Items by Nutritional Score",
+    x = "Number of Nutrients to Limit",
     y = "Price (USD)"
   ) +
   theme_bw()
@@ -266,7 +274,11 @@ mcd_joined |>
   ) |>
   kable(
     digits = 1,
-    col.names = c("Matched Items", "Average Calories (Menu Data)", "Average Calories (Fast Food Data)")
+    col.names = c(
+      "Matched Items",
+      "Average Calories (Menu Data)",
+      "Average Calories (Fast Food Data)"
+    )
   ) |>
   kable_classic()
 ```
@@ -284,6 +296,13 @@ One of the biggest challenges we faced was finding a supplementary data set that
 ## Conclusion
 
 Overall, we found that there was some positive relationship between calorie content and price, but there were many exceptions. We also found that average prices increased with the number of nutrients to limit. Menu prices varied across food categories, showing that calories alone are not enough to explain pricing. If we were to continue this project, we would look at other fast food restaurants to see if similar patterns exist.
+
+\newpage
+
+## References
+
+::: {#refs}
+:::
 
 \newpage
 
