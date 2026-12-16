@@ -270,3 +270,15 @@ mcd_joined |>
 ```
 
 As shown in @tbl-matched-calories, we were able to match 14 menu items between our two data sets. These items averaged 401.5 calories in our primary data set and 407.9 calories in our supplementary data set. The averages were fairly close, with a difference of only 6.4 calories. However, since only 14 out of 80 menu items matched, we were not able to compare the entire menu using both data sets.
+
+## Discussion
+
+Based on our results, we found that calorie content alone does not explain the differences in menu prices. For example, salads were one of the most expensive categories despite having relatively few calories, while desserts were cheaper despite having more calories. We also noticed that items that were high in more of the three nutrients we looked at tended to have higher prices. Our findings suggest that both food category and nutritional content are related to menu prices.
+
+### Limitations
+
+One of the biggest challenges we faced was finding a supplementary data set that worked well with our primary data set. Since the menu items were named differently, we had to adjust some of the names and remove trademark symbols before joining the two data sets. We were able to match 14 menu items, which allowed us to compare calorie values between the two sources. Another limitation was that our nutritional score only focused on sodium, saturated fat, and sugar rather than the overall nutritional value of each item.
+
+## Conclusion
+
+Overall, we found that there was some positive relationship between calorie content and price, but there were many exceptions. We also found that average prices increased with the number of nutrients to limit. Menu prices varied across food categories, showing that calories alone are not enough to explain pricing. If we were to continue this project, we would look at other fast food restaurants to see if similar patterns exist.
