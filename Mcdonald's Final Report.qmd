@@ -3,6 +3,10 @@ title: "McDonald's Prices and Calories"
 author: "Kimaya Sur, Akash Solanki, Johann Prince"
 format: pdf
 editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
 ## Introduction
@@ -29,4 +33,6 @@ Both of the Data sets that we picked follow the FAIR Principles because they are
 
 ### Variables
 
-In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so `"4 Piece chicken nuggets"` vs. `"Chicken McNuggets (4 piece)"` would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the correlation between prices being influenced by calories or nutritional value.
+In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from Kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so "4 Piece chicken nuggets" vs. "Chicken McNuggets (4 piece)" would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the correlation between prices being influenced by calories or nutritional value.
+
+We also created a variable called nutrients_to_limit nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
