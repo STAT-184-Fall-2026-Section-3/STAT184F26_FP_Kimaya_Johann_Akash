@@ -1,7 +1,9 @@
 ---
 title: "McDonald's Prices and Calories"
 author: "Kimaya Sur, Akash Solanki, Johann Prince"
-format: pdf
+format:
+  pdf:
+    code-overflow: wrap
 editor: visual
 execute:
   echo: false
@@ -282,3 +284,10 @@ One of the biggest challenges we faced was finding a supplementary data set that
 ## Conclusion
 
 Overall, we found that there was some positive relationship between calorie content and price, but there were many exceptions. We also found that average prices increased with the number of nutrients to limit. Menu prices varied across food categories, showing that calories alone are not enough to explain pricing. If we were to continue this project, we would look at other fast food restaurants to see if similar patterns exist.
+
+\newpage
+
+## Code Appendix
+
+```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
+```
