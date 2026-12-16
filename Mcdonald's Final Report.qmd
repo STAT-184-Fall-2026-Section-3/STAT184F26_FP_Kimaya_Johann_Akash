@@ -21,11 +21,15 @@ How is the price of McDonald's menu items related to calorie content and the num
 
 **Primary Data set — McDonald's Prices and Nutrition:**
 
-We found our main data set from Kaggle, which gave us publicly available data about McDonald's menu prices and official nutritional facts. The data set has retail menu prices from 2026, menu price trends from 2023-2026 and the nutritional facts for customers. Each row of this data set shows one menu item out of 80 different McDonald items like burgers, nuggets, fries, and milkshakes.
+We found our main data set from Kaggle, published by the user datascikhan. The data set has retail menu prices from 2026, menu price trends from 2023-2026 and the nutritional facts for customers. Each row of this data set shows one menu item out of 80 different McDonald items like burgers, nuggets, fries, and milkshakes. We chose this data set because it includes both pricing and nutritional information, which allows us to explore our research question.\
+\
+Source: <https://www.kaggle.com/datasets/datascikhan/mcdonalds-menu-prices-and-nutrition-2026>
 
 **Supplementary Data set — Fast Food Calories:**
 
-We also found this data set on Kaggle it gave us nutritional across all the major fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the 5 different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium.
+We also found this data set on Kaggle, published by the user sujaykapadnis. This data set contains nutritional information for 515 menu items across eight different fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium. For our analysis, we focused on the McDonald's menu items
+
+Source: <https://www.kaggle.com/datasets/sujaykapadnis/fast-food-calories-data>
 
 ### FAIR Principle
 
@@ -36,3 +40,60 @@ Both of the Data sets that we picked follow the FAIR Principles because they are
 In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from Kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so "4 Piece chicken nuggets" vs. "Chicken McNuggets (4 piece)" would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the correlation between prices being influenced by calories or nutritional value.
 
 We also created a variable called nutrients_to_limit nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
+
+```{r}
+# Style Guide: Tidyverse Style Guide
+# https://style.tidyverse.org/
+
+# Research question:
+# How is the price of McDonald's menu items related to
+# calorie content and the number of nutrients to limit?
+
+# Step 0: load packages ----
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+
+# Reading the McDonald's Specific Data
+mcd_raw <- read.csv("Datasets/mcdonalds_menu.csv")
+
+# Copy of Fast Food Data with McDonald's Item Name Change
+ff_raw <- read.csv("Datasets/fastfood_calories_renamed.csv")
+
+# Cleaning the McDonald's Menu Data
+mcd <- mcd_raw |>
+  select(-calorie_density, -price_history) |>
+  mutate(
+    # "high" means 20% or more of the FDA daily value
+    high_sodium = sodium_mg >= 460,
+    high_sat_fat = saturated_fat_g >= 4,
+    high_sugar = sugars_g >= 10,
+    nutrients_to_limit = high_sodium + high_sat_fat + high_sugar
+  )
+
+# Clean the fast food data
+ff <- ff_raw |>
+  select(-X, -salad, -vit_a, -vit_c, -calcium) |>
+  distinct() |>
+  rename(item_name = item)
+
+# Remove the circle R symbol from item names
+ff <- ff |>
+  separate_wider_delim(
+    cols = item_name,
+    delim = "®",
+    names = c("name_a", "name_b"),
+    too_few = "align_start",
+    too_many = "merge"
+  ) |>
+  unite(col = "item_name", name_a, name_b, sep = "", na.rm = TRUE)
+
+# Join the two data sets
+ff_mcd <- ff |>
+  filter(restaurant == "Mcdonalds") |>
+  select(item_name, calories, sodium, protein) |>
+  rename(ff_calories = calories, ff_sodium = sodium, ff_protein = protein)
+
+mcd_joined <- left_join(mcd, ff_mcd, by = join_by(item_name))
+
+```
