@@ -27,7 +27,7 @@ Source: <https://www.kaggle.com/datasets/datascikhan/mcdonalds-menu-prices-and-n
 
 **Supplementary Data set — Fast Food Calories:**
 
-We also found this data set on Kaggle, published by the user sujaykapadnis. This data set contains nutritional information for 515 menu items across eight different fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium. For our analysis, we focused on the McDonald's menu items
+We also found this data set on Kaggle, published by the user sujaykapadnis. This data set contains nutritional information for 515 menu items across eight different fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium. For our analysis, we focused on the McDonald's menu items.
 
 Source: <https://www.kaggle.com/datasets/sujaykapadnis/fast-food-calories-data>
 
@@ -37,9 +37,9 @@ Both of the Data sets that we picked follow the FAIR Principles because they are
 
 ### Variables
 
-In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from Kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so "4 Piece chicken nuggets" vs. "Chicken McNuggets (4 piece)" would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the correlation between prices being influenced by calories or nutritional value.
+In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from Kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so "4 Piece chicken nuggets" vs. "Chicken McNuggets (4 piece)" would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the relationship between prices, calories, and nutritional content.
 
-We also created a variable called nutrients_to_limit nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
+We also created a variable called nutrients_to_limit based on sodium, saturated fat, and sugar. We used thresholds of 460 mg of sodium, 4 g of saturated fat, and 10 g of sugar, based on 20% of the FDA's daily values for sodium, saturated fat, and added sugar. Each menu item received a score from zero to three depending on how many of these thresholds it met or exceeded. Since our data set does not distinguish between total sugar and added sugar, we used total sugar as a substitute for added sugar, which is a limitation of our analysis.
 
 ```{r}
 # Style Guide: Tidyverse Style Guide
@@ -97,3 +97,176 @@ ff_mcd <- ff |>
 mcd_joined <- left_join(mcd, ff_mcd, by = join_by(item_name))
 
 ```
+
+## Exploratory Data Analysis
+
+To explore our research question, we created summary tables and graphs to compare menu prices, calorie content, food categories, and the number of nutrients to limit.
+
+### Distribution of Menu Items
+
+We first looked at the number of menu items in each category to better understand the distribution of our primary data set.
+
+```{r}
+#| label: tbl-menu-count
+#| tbl-cap: "Number of Menu Items by Category"
+
+# Table 1: how many items are in each category
+mcd_joined |>
+  count(category) |>
+  arrange(desc(n)) |>
+  kable(
+    col.names = c("Category", "Items")
+  ) |>
+  kable_classic()
+```
+
+As shown in @tbl-menu-count, Beverages and McCafe have the largest number of menu items in our data set. The number of items varies across categories, which is important to consider when comparing average prices and nutritional content.
+
+### Average Price and Calories by Category
+
+We looked at the average price and calories for each menu category to see how they differed and whether more expensive items also had more calories.
+
+```{r}
+#| label: tbl-category-averages
+#| tbl-cap: "Average Price and Calories by Category"
+
+# Table 2: average price and calories by category
+mcd_joined |>
+  group_by(category) |>
+  summarize(
+    mean_price = mean(price_usd, na.rm = TRUE),
+    mean_calories = mean(calories, na.rm = TRUE)
+  ) |>
+  arrange(desc(mean_price)) |>
+  kable(
+    digits = 2,
+    col.names = c("Category", "Average Price (USD)", "Average Calories")
+  ) |>
+  kable_classic()
+```
+
+As shown in @tbl-category-averages, burgers are the most expensive category, averaging \$5.88 and 481 calories. Something interesting we noticed was that salads had the second-highest average price at \$5.76, even though they only averaged 151.80 calories. On the other hand, desserts averaged \$2.98 but had an average of 427.73 calories. This shows that items with more calories are not always more expensive, and the type of food may also affect its price.
+
+### Relationship Between Price and Calories
+
+To further explore the relationship between price and calorie content, we created a scatterplot with each menu item colored by its food category.
+
+```{r}
+#| label: fig-price-calories
+#| fig-cap: "Relationship Between Price and Calories by Menu Category"
+
+# Plot 1: price against calories, colored by category
+ggplot(
+  data = mcd,
+  mapping = aes(x = calories, y = price_usd, color = category)
+) +
+  geom_point() +
+  geom_smooth(aes(group = NA), method = "lm") +
+  labs(
+    title = "Price and Calories of McDonald's Menu Items",
+    x = "Calories",
+    y = "Price (USD)",
+    color = "Category"
+  ) +
+  theme_bw()
+```
+
+Looking at @fig-price-calories, we can see that prices generally increase as calories increase. However, there are quite a few items that do not follow this trend. For example, some salads have fewer than 200 calories but cost over \$5, while some desserts have over 500 calories and cost less than \$3. This shows that while there is a positive relationship between price and calories, calories are not the only factor related to price.
+
+### Price Distribution by Category
+
+We also wanted to see how prices vary within each menu category, rather than just comparing their averages.
+
+```{r}
+#| label: fig-price-category
+#| fig-cap: "Price Distribution by Menu Category"
+#| fig-pos: "H"
+
+# Plot 2: price by category
+ggplot(
+  data = mcd,
+  mapping = aes(x = category, y = price_usd)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Price of McDonald's Menu Items by Category",
+    x = "Category",
+    y = "Price (USD)"
+  ) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+Looking at @fig-price-category, we noticed that burgers, salads, and Happy Meals generally have higher prices, while beverages, desserts, and McCafe items tend to be cheaper. Breakfast and chicken and sandwich items have a wider range of prices, while salad prices are more consistent. This gives us a better understanding of how prices differ both within and between menu categories.
+
+### Price and Calories by Nutritional Score
+
+We wanted to see whether menu items that were high in more nutrients to limit also tended to have higher prices and more calories.
+
+```{r}
+#| label: tbl-nutrient-averages
+#| tbl-cap: "Average Price and Calories by Number of Nutrients to Limit"
+
+# Table 3: average price and calories by health score
+mcd_joined |>
+  group_by(nutrients_to_limit) |>
+  summarize(
+    mean_price = mean(price_usd, na.rm = TRUE),
+    mean_calories = mean(calories, na.rm = TRUE)
+  ) |>
+  kable(
+    digits = 2,
+    col.names = c("Nutrients High In (0 = healthiest)", "Average Price (USD)", "Average Calories")
+  ) |>
+  kable_classic()
+```
+
+Looking at @tbl-nutrient-averages, we noticed that both the average price and calories increased as the nutritional score increased. Items with a score of zero averaged \$3.00 and 125.48 calories, while items with a score of three averaged \$5.84 and 483.07 calories. This suggests that more expensive items in our data set tend to be high in more of the three nutrients we looked at.
+
+We also created a boxplot to see how prices vary among items with the same nutritional score.
+
+```{r}
+#| label: fig-price-nutrients
+#| fig-cap: "Price Distribution by Number of Nutrients to Limit"
+#| fig-pos: "H"
+
+# Plot 3: price by health score
+ggplot(
+  data = mcd,
+  mapping = aes(x = nutrients_to_limit, y = price_usd, group = nutrients_to_limit)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Price of McDonald's Menu Items by Health Score",
+    x = "Number of Nutrients to Limit the Item Is High In (0 = healthiest)",
+    y = "Price (USD)"
+  ) +
+  theme_bw()
+```
+
+From @fig-price-nutrients, we can see that the median price increases as the nutritional score increases. Items with a score of three generally cost more than items with lower scores. However, there is still some overlap in prices between the groups, meaning that a higher score does not always mean a higher price.
+
+### Comparison Between the Two Data Sets
+
+After joining our two data sets, we wanted to see how similar the calorie values were for menu items that appeared in both.
+
+```{r}
+#| label: tbl-matched-calories
+#| tbl-cap: "Calories in the Menu Data and the Fast Food Data for Matched Items"
+
+# Table 4: check that the join matched, using items found in both data sets
+mcd_joined |>
+  filter(!is.na(ff_calories)) |>
+  summarize(
+    matched_items = n(),
+    mean_mcd_calories = mean(calories, na.rm = TRUE),
+    mean_ff_calories = mean(ff_calories, na.rm = TRUE)
+  ) |>
+  kable(
+    digits = 1,
+    col.names = c("Matched Items", "Average Calories (Menu Data)", "Average Calories (Fast Food Data)")
+  ) |>
+  kable_classic()
+```
+
+As shown in @tbl-matched-calories, we were able to match 14 menu items between our two data sets. These items averaged 401.5 calories in our primary data set and 407.9 calories in our supplementary data set. The averages were fairly close, with a difference of only 6.4 calories. However, since only 14 out of 80 menu items matched, we were not able to compare the entire menu using both data sets.
