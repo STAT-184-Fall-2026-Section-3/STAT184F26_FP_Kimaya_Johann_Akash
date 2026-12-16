@@ -41,8 +41,8 @@ I've provided the project guidelines as a checklist in this README. This means t
 - [X] Conduct Exploratory Data Analysis.
 - [ ] Prepare a reproducible report.
   - [X] Use a QMD file; the output type is PDF.
-  - [ ] The report should be well organized with section headings
-  - [ ] Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report. Your code appendix should be entirely legible (not printed off the page of the PDF).
+  - [X] The report should be well organized with section headings
+  - [X] Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report. Your code appendix should be entirely legible (not printed off the page of the PDF).
     - __TIP!__ The following code chunk can be added to a QMD file and will automatically build a section of code.
 ````
       ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
@@ -55,19 +55,19 @@ I've provided the project guidelines as a checklist in this README. This means t
   - [X] Create multiple data visualizations (tables and figures) that assist both the team and readers in understanding the data.
     - [X] Data visualizations should show a variety of your skills and geometries.
     - [ ] __Optional__: If your research question/data make sense to do so, try creating an advanced visualization (e.g., maps, networks).
-    - [ ] Data visualizations should be appropriately sized--not too small and not too big.
-    - [ ] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
-    - [ ] Your team must produce at least one table that is *not* a display of raw data (no raw data should be present in the body of the report).
-    - [ ] Your team must produce at least one plot/graph.
-    - [ ] There should be narrative text helping readers to better understand what the visualization helps them to learn about the data and context.
-  - [ ] Your report should narrative text (beyond explaining tables and figures) that explains the context and helps the reader make sense of what is going on.
+    - [X] Data visualizations should be appropriately sized--not too small and not too big.
+    - [X] Figures and Tables should have appropriate captions and appropriately cross-referenced in the body of your report.
+    - [X] Your team must produce at least one table that is *not* a display of raw data (no raw data should be present in the body of the report).
+    - [X] Your team must produce at least one plot/graph.
+    - [X] There should be narrative text helping readers to better understand what the visualization helps them to learn about the data and context.
+  - [X] Your report should narrative text (beyond explaining tables and figures) that explains the context and helps the reader make sense of what is going on.
   - [ ] __Optional:__ For those who want to challenge themselves further, feel free to include a section on using other statistical methods such as hypothesis testing, regression, ANOVA, or machine learning--see Chapter 18 of the Data Computing eBook.
-  - [ ]  You should properly cite any work you reference (including data) according to your choice of citation style. I've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
-- [ ] Use GitHub to share changes and edits; there should be multiple commits to your repo.
-  - [ ] Each team member must have at least two (2) commits in the repo's history.
+  - [X]  You should properly cite any work you reference (including data) according to your choice of citation style. I've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
+- [X] Use GitHub to share changes and edits; there should be multiple commits to your repo.
+  - [X] Each team member must have at least two (2) commits in the repo's history.
   - [X] There should be at must be at least one Pull Request that resulted in a successful merging of two branches.
   - [X] One team member should create the Pull Request while a *different* team member should review and complete the Pull Request.
-  - [ ] Ensure that I have access to your repo.
+  - [X] Ensure that I have access to your repo.
   - [ ] __Optional:__ Use the repo's Issues system to track and address any problems, core tasks, etc. 
 - [X] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - __Possible Style Guides:__ There are several different coding Style Guides you can follow; here are a few. [The BOAST Style Guide](https://educationshinyappteam.github.io/Style_Guide/coding.html), [The Tidyverse Style Guide](https://style.tidyverse.org/), [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html)
