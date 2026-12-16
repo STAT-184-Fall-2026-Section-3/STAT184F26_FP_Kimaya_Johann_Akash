@@ -1,0 +1,32 @@
+---
+title: "McDonald's Prices and Calories"
+author: "Kimaya Sur, Akash Solanki, Johann Prince"
+format: pdf
+editor: visual
+---
+
+## Introduction
+
+McDonald's offers a variety of menu items that differ in price, calorie content, and nutritional value. Our project explores whether these nutritional differences are related to the prices of menu items and whether more expensive items tend to have more calories.
+
+### Research Question:
+
+How is the price of McDonald's menu items related to calorie content and the number of nutrients to limit?
+
+### Data
+
+**Primary Data set — McDonald's Prices and Nutrition:**
+
+We found our main data set from Kaggle, which gave us publicly available data about McDonald's menu prices and official nutritional facts. The data set has retail menu prices from 2026, menu price trends from 2023-2026 and the nutritional facts for customers. Each row of this data set shows one menu item out of 80 different McDonald items like burgers, nuggets, fries, and milkshakes.
+
+**Supplementary Data set — Fast Food Calories:**
+
+We also found this data set on Kaggle it gave us nutritional across all the major fast food chains. The data was collected from public available nutrition guides so people are able to compare the nutrition facts between the 5 different restaurants in the data set. In this data set we found that each row is one menu item from any fast food chain where it tracks the total calories, total fat, cholesterol, and sodium.
+
+### FAIR Principle
+
+Both of the Data sets that we picked follow the FAIR Principles because they are public data sets that anyone can access on Kaggle they both have a clear title and description. This allows anyone to find the data set and download it themselves. Both of the files are also downloaded and set as CSV files so we are able to import them and use R to edit them. Also the variables are labeled with the proper units so you can look and reuse the data set for your own individual use.
+
+### Variables
+
+In order to answer our Research Question we focused on the Variables that let us compare menu prices, food categories, and nutritional facts from both data sets. In the original data sets from kaggle we used the raw variables that were given to us like Menu Item name, Restaurant name, 2026 retail price, total calories, calories from fat, total fat, protein, cholesterol, and sodium. In our data Wrangling in R we created new variables from the raw data where we had to combine the item names so `"4 Piece chicken nuggets"` vs. `"Chicken McNuggets (4 piece)"` would end up becoming the same thing allowing us to merge the data sets. Once we did that it allowed us to see the correlation between prices being influenced by calories or nutritional value.
