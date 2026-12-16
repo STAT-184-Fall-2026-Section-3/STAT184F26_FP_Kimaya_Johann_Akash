@@ -37,10 +37,10 @@ I've provided the project guidelines as a checklist in this README. This means t
     - [X] https://data.fivethirtyeight.com/
     - [X] https://cmustatistics.github.io/data-repository/
   - [X] You must have at least one supplementary data source to bring either more cases or more variables to your analysis.
-- [] Read in your data and perform any necessary data wrangling and cleaning.
-- [ ] Conduct Exploratory Data Analysis.
+- [X] Read in your data and perform any necessary data wrangling and cleaning.
+- [X] Conduct Exploratory Data Analysis.
 - [ ] Prepare a reproducible report.
-  - [ ] Use a QMD file; the output type is PDF.
+  - [X] Use a QMD file; the output type is PDF.
   - [ ] The report should be well organized with section headings
   - [ ] Code should __only__ be found in a Code Appendix at the end for a PDF, not in the body of your report. Your code appendix should be entirely legible (not printed off the page of the PDF).
     - __TIP!__ The following code chunk can be added to a QMD file and will automatically build a section of code.
@@ -65,11 +65,11 @@ I've provided the project guidelines as a checklist in this README. This means t
   - [ ]  You should properly cite any work you reference (including data) according to your choice of citation style. I've included files for APA7 and MLA9 as part of this template. If you want to use a different citation style, you will need download the CSL file from the [Zotero Style Respository](https://www.zotero.org/styles/) and include it in your team's repo.
 - [ ] Use GitHub to share changes and edits; there should be multiple commits to your repo.
   - [ ] Each team member must have at least two (2) commits in the repo's history.
-  - [ ] There should be at must be at least one Pull Request that resulted in a successful merging of two branches.
-  - [ ] One team member should create the Pull Request while a *different* team member should review and complete the Pull Request.
+  - [X] There should be at must be at least one Pull Request that resulted in a successful merging of two branches.
+  - [X] One team member should create the Pull Request while a *different* team member should review and complete the Pull Request.
   - [ ] Ensure that I have access to your repo.
   - [ ] __Optional:__ Use the repo's Issues system to track and address any problems, core tasks, etc. 
-- [ ] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
+- [X] All code should be written according to a Style Guide of your choice. List this Style Guide as a code comment in your first code chunk.
   - __Possible Style Guides:__ There are several different coding Style Guides you can follow; here are a few. [The BOAST Style Guide](https://educationshinyappteam.github.io/Style_Guide/coding.html), [The Tidyverse Style Guide](https://style.tidyverse.org/), [Google's R Style Guide](https://google.github.io/styleguide/Rguide.html)
 - [X] Sign up for your Work-in-Progress Presentation (in-class, Dec. 2nd)
 - [X] Complete your Work-in-Progress Presentation (details below)
