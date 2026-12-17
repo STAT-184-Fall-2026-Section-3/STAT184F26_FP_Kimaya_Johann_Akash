@@ -291,7 +291,7 @@ Based on our results, we found that calorie content alone does not explain the d
 
 ### Limitations
 
-One of the biggest challenges we faced was finding a supplementary data set that worked well with our primary data set. Since the menu items were named differently, we had to adjust some of the names and remove trademark symbols before joining the two data sets. We were able to match 14 menu items, which allowed us to compare calorie values between the two sources. Another limitation was that our nutritional score only focused on sodium, saturated fat, and sugar rather than the overall nutritional value of each item.
+One of the biggest challenges we faced was finding a supplementary data set that worked well with our primary data set. Since the menu items were named differently, we had to adjust some of the names and remove trademark symbols before joining the two data sets. We were able to match 14 menu items, which allowed us to compare calorie values between the two sources. However, we do wish we had more data in general to allow us to do a more in depth and detailed analysis. Another limitation was that our nutritional score only focused on sodium, saturated fat, and sugar rather than the overall nutritional value of each item.
 
 ## Conclusion
 
